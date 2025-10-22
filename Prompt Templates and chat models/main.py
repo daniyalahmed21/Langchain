@@ -11,19 +11,14 @@ prompt = PromptTemplate(
     template=template
 )
 
-chat = ChatOpenAI(
-    model="gpt-4",
-    messages=[
-        {"role": "user", "content": prompt}
-    ]
-)
+chat = ChatOpenAI(model="gpt-4o-mini") 
 
 chain = prompt | chat
 
-response = chain.predict(
-    input_language="English",
-    output_language="Spanish",
-    input_text="Hello, how are you?"
-)
+response = chain.invoke({
+    "input_language": "English",
+    "output_language": "Spanish",
+    "input_text": "Hello, how are you?"
+})
 
-print(response)
+print(response.content)
